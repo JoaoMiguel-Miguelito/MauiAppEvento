@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEvento.Views.Cadastrar_Evento">
+    <VerticalStackLayout>
+
+        <Label Text="Nome do evento" HorizontalOptions="Center"/>
+        
+            
+            <Entry x:Name="nome_evento" Placeholder="Nome do Evento"/>
+        
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Data do Evento"
+                       HorizontalTextAlignment="Center"/>
+
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Começo:" />
+                    <DatePicker x:Name="dtpck_comeco"
+                        DateSelected="dtpck_comeco_DateSelected"
+                        Format="dd/MM/yyyy" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Fim" />
+                    <DatePicker x:Name="dtpck_fim"
+                        DateSelected="dtpck_fim_DateSelected"
+                        Format="dd/MM/yyyy" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        
+        <Label Text="Número de Participantes" HorizontalOptions="Center" />
+
+        <Entry x:Name="num_participe"
+               Placeholder="Número de Participantes"
+               Keyboard="Numeric"
+               TextChanged="OnNumParticipeTextChanged" />
+
+
+        <Label Text="Local do Evento" HorizontalOptions="Center"/>
+        
+            <Entry x:Name="local" Placeholder="Local do Evento"/>
+       
+        <Label Text="Custo por Participante" HorizontalOptions="Center"/>
+
+        <Entry x:Name="custo_participante"
+               Placeholder="Custo por Participante"
+               Keyboard="Numeric"
+               TextChanged="OnDecimalTextChanged"/>
+
+
+
+        <Button Text="Cadastrar" HorizontalOptions="Center" Clicked="Button_Cadastro"/>
+        <Button Text="Voltar"
+        HorizontalOptions="Center"
+        Clicked="Button_Clicked" />
+    </VerticalStackLayout>
+</ContentPage>
